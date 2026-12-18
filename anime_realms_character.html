@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101116"><title>ANIME REALMS — Character</title>
+<style>
+:root{--bg:#101116;--panel:#191b23;--line:#343642;--text:#f5f5f7;--muted:#a3a6b2;--accent:#c6a6ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#3b2b55,transparent 42%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+.app{max-width:850px;margin:auto;padding:22px 16px 60px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;letter-spacing:2px}.pill{background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:9px}
+a{color:var(--accent);text-decoration:none;font-size:13px}.back{display:block;margin:25px 0}.layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;align-items:stretch}.portrait{min-height:350px;border:1px solid #ffffff30;border-radius:22px;display:grid;place-items:center;font-size:100px;position:relative;overflow:hidden;background:linear-gradient(145deg,#363b4e,#1b1c27)}.portrait.rare{background:linear-gradient(145deg,#2c648b,#1b263a)}.portrait.epic{background:linear-gradient(145deg,#754b9d,#30203e)}.portrait.legendary{background:linear-gradient(145deg,#a67b37,#49351f)}.portrait.common{background:linear-gradient(145deg,#454956,#22252e)}.rarity{position:absolute;top:15px;left:15px;border:1px solid #ffffff55;background:#1119;padding:7px 10px;border-radius:8px;font-size:10px;letter-spacing:1px}
+.info{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}.eyebrow{font-size:10px;color:var(--accent);letter-spacing:2px;font-weight:700}.name{font-size:38px;margin:10px 0 4px;letter-spacing:-1px}.desc{color:var(--muted);font-size:14px;line-height:1.5}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:22px 0}.stat{background:#22242e;border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}.stat b{font-size:20px;display:block}.stat small{font-size:9px;color:var(--muted);letter-spacing:1px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;margin-top:15px}.panel h2{font-size:15px;margin:0 0 9px}.panel p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}.btn{display:inline-block;margin-top:18px;background:var(--accent);color:#191421;font-weight:750;padding:12px 16px;border-radius:11px}.empty{text-align:center;padding:60px 20px;background:var(--panel);border:1px solid var(--line);border-radius:20px}
+@media(max-width:650px){.layout{grid-template-columns:1fr}.portrait{min-height:260px;font-size:85px}.info{padding:20px}}
+</style>  <link rel="stylesheet" href="assets/global.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script defer src="assets/telegram.js"></script>
+</head><body>
+<nav class="ar-global-nav" aria-label="ANIME REALMS navigation">
+<a href="index.html">⌂ Home</a>
+<a href="anime_realms_summon.html">✦ Summon</a>
+<a href="anime_realms_collection.html">▦ Collection</a>
+<a href="anime_realms_team.html">⚔ Team</a>
+<a href="anime_realms_battle.html">◈ Battle</a>
+<a href="anime_realms_missions.html">✓ Missions</a>
+<a href="anime_realms_player_profile.html">◎ Profile</a>
+<a href="anime_realms_premium_hub.html">✧ Premium</a>
+</nav><main class="app">
+<header class="top"><div class="brand">✦ ANIME REALMS</div><select id="language" class="pill"><option value="en">EN</option><option value="uz">UZ</option><option value="ru">RU</option></select></header>
+<a class="back" href="anime_realms_collection.html" id="back">← Back to collection</a>
+<div id="content"></div>
+</main>
+<script>
+const translations={
+en:{back:"← Back to collection",eyebrow:"CHARACTER PROFILE",attack:"ATTACK",defense:"DEFENSE",speed:"SPEED",story:"Character story",storyText:"This hero's story and world details will be expanded as the game universe develops.",abilities:"Combat abilities",abilityText:"Special skills and ultimate abilities will be designed in a later game-design phase.",level:"CURRENT LEVEL",empty:"No character selected. Open your collection and choose a card first.",go:"Go to collection"},
+uz:{back:"← Kolleksiyaga qaytish",eyebrow:"PERSONAJ PROFILI",attack:"HUJUM",defense:"HIMOYA",speed:"TEZLIK",story:"Personaj tarixi",storyText:"O‘yin olami rivojlangani sari bu qahramonning tarixi va dunyosi batafsil yoziladi.",abilities:"Jang qobiliyatlari",abilityText:"Maxsus ko‘nikmalar va ultimate qobiliyatlar o‘yinning keyingi dizayn bosqichida ishlab chiqiladi.",level:"HOZIRGI DARAJA",empty:"Personaj tanlanmagan. Avval kolleksiyaga kirib, kartani tanla.",go:"Kolleksiyaga o‘tish"},
+ru:{back:"← Вернуться в коллекцию",eyebrow:"ПРОФИЛЬ ПЕРСОНАЖА",attack:"АТАКА",defense:"ЗАЩИТА",speed:"СКОРОСТЬ",story:"История персонажа",storyText:"История героя и подробности его мира будут расширены по мере развития игровой вселенной.",abilities:"Боевые способности",abilityText:"Особые навыки и ультимативные способности будут разработаны на следующем этапе дизайна игры.",level:"ТЕКУЩИЙ УРОВЕНЬ",empty:"Персонаж не выбран. Сначала открой коллекцию и выбери карту.",go:"В коллекцию"}
+};
+const $=id=>document.getElementById(id);let lang="en",hero=null;
+try{hero=JSON.parse(localStorage.getItem("animeRealmsSelectedHero")||"null")}catch(e){}
+function render(){const t=translations[lang];$("back").textContent=t.back;if(!hero){$("content").innerHTML=`<div class="empty"><p>${t.empty}</p><a class="btn" href="anime_realms_collection.html">${t.go}</a></div>`;return}
+const safe=(v)=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("content").innerHTML=`<section class="layout"><div class="portrait ${safe(hero.cls)}"><span class="rarity">${safe(hero.rarity)}</span>${safe(hero.icon)}</div><div class="info"><div class="eyebrow">${t.eyebrow}</div><h1 class="name">${safe(hero.name)}</h1><div class="desc">${safe(hero.desc)}</div><div class="stats"><div class="stat"><b>${safe(hero.atk)}</b><small>${t.attack}</small></div><div class="stat"><b>${safe(hero.def)}</b><small>${t.defense}</small></div><div class="stat"><b>${safe(hero.spd)}</b><small>${t.speed}</small></div></div><div class="eyebrow">${t.level}</div><b>1</b></div></section><section class="panel"><h2>${t.story}</h2><p>${t.storyText}</p></section><section class="panel"><h2>${t.abilities}</h2><p>${t.abilityText}</p></section>`;
+}
+$("language").addEventListener("change",e=>{lang=e.target.value;render()});render();
+</script></body></html>

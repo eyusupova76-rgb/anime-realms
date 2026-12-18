@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101116"><title>ANIME REALMS — Collection</title>
+<style>
+:root{--bg:#101116;--panel:#191b23;--line:#343642;--text:#f5f5f7;--muted:#a3a6b2;--accent:#c6a6ff;--gold:#e7c98c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#392b50 0,transparent 40%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+.app{max-width:1000px;margin:auto;padding:22px 16px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}.brand{font-weight:800;letter-spacing:2px;display:flex;gap:10px;align-items:center}.logo{width:36px;height:36px;border:1px solid #66528d;border-radius:11px;display:grid;place-items:center;color:var(--accent)}
+select,.btn{font:inherit}.pill{background:var(--panel);border:1px solid var(--line);border-radius:11px;color:var(--text);padding:9px 12px}
+.back{color:var(--accent);font-size:13px;text-decoration:none}.heading{margin:20px 0}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:700}.heading h1{font-size:clamp(30px,5vw,44px);margin:8px 0}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.summary{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 15px;min-width:105px}.stat b{display:block;font-size:20px}.stat small{color:var(--muted);font-size:10px;letter-spacing:1px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:20px 0}.toolbar select{background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden}.art{height:155px;display:grid;place-items:center;font-size:47px;position:relative}.common{background:linear-gradient(145deg,#454956,#22252e)}.rare{background:linear-gradient(145deg,#2c648b,#1b263a)}.epic{background:linear-gradient(145deg,#754b9d,#30203e)}.legendary{background:linear-gradient(145deg,#a67b37,#49351f)}
+.rarity{position:absolute;top:11px;left:11px;background:#101116a8;border:1px solid #ffffff40;border-radius:7px;padding:5px 7px;font-size:9px;letter-spacing:1px}.info{padding:13px}.info strong{font-size:15px}.desc{font-size:12px;color:var(--muted);margin:6px 0 11px}.stats{font-size:11px;color:#d3d3db;display:flex;gap:10px;flex-wrap:wrap}
+.empty{border:1px dashed #4a4657;background:#171820;border-radius:18px;padding:30px 18px;text-align:center;grid-column:1/-1}.empty .symbol{font-size:40px;margin-bottom:10px}.btn{border:0;border-radius:11px;padding:11px 15px;background:var(--accent);color:#1a1422;font-weight:750;text-decoration:none;display:inline-block;margin-top:15px}
+.notice{font-size:11px;color:var(--muted);margin-top:20px;line-height:1.5}.bottom{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:min(460px,calc(100% - 28px));background:#1b1d26ee;backdrop-filter:blur(16px);border:1px solid #3a3d49;border-radius:17px;padding:9px;display:grid;grid-template-columns:repeat(3,1fr)}.bottom a{text-align:center;text-decoration:none;color:var(--muted);font-size:11px;padding:8px}.bottom a.active{color:var(--accent)}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}.art{height:130px}}@media(max-width:390px){.grid{grid-template-columns:1fr}}
+</style>  <link rel="stylesheet" href="assets/global.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script defer src="assets/telegram.js"></script>
+</head>
+<body>
+<nav class="ar-global-nav" aria-label="ANIME REALMS navigation">
+<a href="index.html">⌂ Home</a>
+<a href="anime_realms_summon.html">✦ Summon</a>
+<a href="anime_realms_collection.html">▦ Collection</a>
+<a href="anime_realms_team.html">⚔ Team</a>
+<a href="anime_realms_battle.html">◈ Battle</a>
+<a href="anime_realms_missions.html">✓ Missions</a>
+<a href="anime_realms_player_profile.html">◎ Profile</a>
+<a href="anime_realms_premium_hub.html">✧ Premium</a>
+</nav><main class="app">
+<header class="top"><div class="brand"><div class="logo">✦</div> ANIME REALMS</div><select id="language" class="pill" aria-label="Language"><option value="en">EN</option><option value="uz">UZ</option><option value="ru">RU</option></select></header>
+<a class="back" href="anime_realms_home.html">← <span id="backText">Back to home</span></a>
+<section class="heading"><div class="eyebrow" id="eyebrow">YOUR JOURNEY</div><h1 id="title">My Collection</h1><div class="muted" id="desc">Every card you discover belongs to your story.</div></section>
+<section class="summary"><div class="stat"><b id="total">0</b><small id="totalLabel">TOTAL CARDS</small></div><div class="stat"><b id="unique">0</b><small id="uniqueLabel">UNIQUE HEROES</small></div><div class="stat"><b id="rarest">—</b><small id="rarestLabel">HIGHEST RARITY</small></div></section>
+<div class="toolbar"><select id="filter"><option value="all">All rarities</option><option value="COMMON">Common</option><option value="RARE">Rare</option><option value="EPIC">Epic</option><option value="LEGENDARY">Legendary</option></select><select id="sort"><option value="new">Newest first</option><option value="power">Highest total stats</option></select></div>
+<section class="grid" id="grid"></section>
+<p class="notice" id="notice">Prototype collection: cards are saved only in this browser on this device. Clearing browser data may remove them. This is not a secure account or cloud save.</p>
+</main>
+<nav class="bottom"><a href="anime_realms_home.html">⌂ <span id="home">Home</span></a><a class="active" href="anime_realms_collection.html">▧ <span id="cards">Cards</span></a><a href="anime_realms_summon.html">✦ <span id="summon">Summon</span></a></nav>
+<script>
+const words={
+en:{back:"Back to home",eyebrow:"YOUR JOURNEY",title:"My Collection",desc:"Every card you discover belongs to your story.",total:"TOTAL CARDS",unique:"UNIQUE HEROES",rarest:"HIGHEST RARITY",all:"All rarities",new:"Newest first",power:"Highest total stats",empty:"Your collection is waiting for its first hero.",open:"Go to Summon",notice:"Prototype collection: cards are saved only in this browser on this device. Clearing browser data may remove them. This is not a secure account or cloud save.",home:"Home",cards:"Cards",summon:"Summon",none:"—"},
+uz:{back:"Bosh sahifaga qaytish",eyebrow:"SENING SAYOHATING",title:"Mening kolleksiyam",desc:"Kashf etgan har bir kartang o‘z hikoyangning bir qismi.",total:"JAMI KARTALAR",unique:"NOYOB QAHRAMONLAR",rarest:"ENG YUQORI DARAJA",all:"Barcha darajalar",new:"Avval yangilari",power:"Eng yuqori umumiy kuch",empty:"Kolleksiyang ilk qahramonini kutmoqda.",open:"Karta ochish",notice:"Prototip kolleksiya: kartalar faqat shu qurilmadagi brauzerda saqlanadi. Brauzer ma’lumotlari o‘chirilsa, ular yo‘qolishi mumkin. Bu xavfsiz akkaunt yoki bulutli saqlash tizimi emas.",home:"Bosh sahifa",cards:"Kartalar",summon:"Karta ochish",none:"—"},
+ru:{back:"На главную",eyebrow:"ТВОЁ ПУТЕШЕСТВИЕ",title:"Моя коллекция",desc:"Каждая найденная карта — часть твоей истории.",total:"ВСЕГО КАРТ",unique:"УНИКАЛЬНЫЕ ГЕРОИ",rarest:"ВЫСШАЯ РЕДКОСТЬ",all:"Все редкости",new:"Сначала новые",power:"По общей силе",empty:"Твоя коллекция ждёт первого героя.",open:"Открыть карту",notice:"Коллекция прототипа: карты хранятся только в браузере на этом устройстве. Очистка данных браузера может удалить их. Это не защищённый аккаунт и не облачное хранилище.",home:"Главная",cards:"Карты",summon:"Призыв",none:"—"}
+};
+let lang="en",cardsData=[];
+const $=id=>document.getElementById(id);
+function load(){try{cardsData=JSON.parse(localStorage.getItem("animeRealmsCollection")||"[]")}catch(e){cardsData=[]}}
+function setLang(v){lang=v;document.documentElement.lang=v;const t=words[v];["backText","eyebrow","title","desc","totalLabel","uniqueLabel","rarestLabel","notice","home","cards","summon"].forEach((id,i)=>{const keys=["back","eyebrow","title","desc","total","unique","rarest","notice","home","cards","summon"];$(id).textContent=t[keys[i]]});$("filter").options[0].textContent=t.all;$("sort").options[0].textContent=t.new;$("sort").options[1].textContent=t.power;render()}
+function render(){load();$("total").textContent=cardsData.length;$("unique").textContent=new Set(cardsData.map(c=>c.name)).size;const rank={COMMON:1,RARE:2,EPIC:3,LEGENDARY:4};$("rarest").textContent=cardsData.length?cardsData.reduce((a,b)=>rank[a.rarity]>rank[b.rarity]?a:b).rarity:words[lang].none;
+let arr=[...cardsData],f=$("filter").value;if(f!=="all")arr=arr.filter(c=>c.rarity===f);if($("sort").value==="power")arr.sort((a,b)=>(b.atk+b.def+b.spd)-(a.atk+a.def+a.spd));else arr.reverse();
+const grid=$("grid");grid.innerHTML="";if(!arr.length){const e=document.createElement("div");e.className="empty";e.innerHTML='<div class="symbol">✧</div><div>'+words[lang].empty+'</div><a class="btn" href="anime_realms_summon.html">'+words[lang].open+'</a>';grid.appendChild(e);return}
+arr.forEach(c=>{const el=document.createElement("article");el.className="card";el.style.cursor="pointer";el.setAttribute("role","button");el.setAttribute("tabindex","0");el.addEventListener("click",()=>{localStorage.setItem("animeRealmsSelectedHero",JSON.stringify(c));location.href="anime_realms_character.html"});el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}});const art=document.createElement("div");art.className="art "+c.cls;art.textContent=c.icon;const rarity=document.createElement("span");rarity.className="rarity";rarity.textContent=c.rarity;art.appendChild(rarity);const info=document.createElement("div");info.className="info";const name=document.createElement("strong");name.textContent=c.name;const desc=document.createElement("div");desc.className="desc";desc.textContent=c.desc;const stats=document.createElement("div");stats.className="stats";stats.textContent=`ATK ${c.atk} · DEF ${c.def} · SPD ${c.spd}`;info.append(name,desc,stats);el.append(art,info);grid.appendChild(el)})}
+$("language").addEventListener("change",e=>setLang(e.target.value));$("filter").addEventListener("change",render);$("sort").addEventListener("change",render);window.addEventListener("storage",render);setLang("en");
+</script></body></html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101116">
+<title>ANIME REALMS — Home</title>
+<style>
+:root{--bg:#101116;--panel:#191b23;--panel2:#20232d;--line:#30333e;--text:#f5f5f7;--muted:#9da2b1;--accent:#c6a6ff;--accent2:#8e75d6;--gold:#e5c98b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% -10%,#30264a 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1100px;margin:auto;padding:24px 22px 100px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:34px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:2px}
+.logo{width:38px;height:38px;border:1px solid #66528d;border-radius:12px;display:grid;place-items:center;color:var(--accent);font-size:20px;background:linear-gradient(145deg,#292238,#171820)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.pill{border:1px solid var(--line);background:#191b23;color:var(--text);border-radius:12px;padding:10px 12px}
+.currency{color:var(--gold);font-size:13px}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:stretch;margin-bottom:22px}
+.hero-copy,.feature{background:linear-gradient(135deg,#24212f,#191b23 68%);border:1px solid #393346;border-radius:24px;padding:30px;min-height:245px;position:relative;overflow:hidden}
+.eyebrow{font-size:11px;letter-spacing:2.2px;color:var(--accent);font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.02;letter-spacing:-1.8px;margin:15px 0 12px}
+.subtitle{color:var(--muted);max-width:500px;line-height:1.6;font-size:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.primary,.secondary{border:0;border-radius:12px;padding:12px 17px;font-weight:700}
+.primary{background:var(--accent);color:#17121f}
+.secondary{background:#ffffff0b;border:1px solid #ffffff20;color:var(--text)}
+.feature{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#29233a,#191b23)}
+.orb{position:absolute;width:180px;height:180px;border-radius:50%;right:-35px;top:5px;background:radial-gradient(circle at 35% 30%,#e5d5ff,#8c6cc5 28%,#49366b 60%,#211c2c 72%);filter:drop-shadow(0 0 35px #a27bdf55)}
+.feature-content{position:relative;z-index:1}
+.feature-number{font-size:42px;font-weight:800;margin-top:8px}
+.feature small{color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:30px 2px 14px}
+h2{font-size:18px;margin:0;letter-spacing:.1px}
+.text-link{color:var(--accent);background:none;border:0;font-size:13px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.quick{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;min-height:112px;text-align:left;color:var(--text);transition:.18s}
+.quick:hover,.card:hover{transform:translateY(-2px);border-color:#78649e}
+.quick-icon{font-size:21px;margin-bottom:12px;display:block}
+.quick strong{display:block;font-size:14px}
+.quick span:last-child{font-size:12px;color:var(--muted);display:block;margin-top:5px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.18s}
+.art{height:145px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.art:before{content:"";position:absolute;width:130px;height:130px;border-radius:50%;filter:blur(1px);opacity:.7}
+.art.one{background:linear-gradient(140deg,#2c3042,#1a1c25)}.art.one:before{background:#8ca9e8}
+.art.two{background:linear-gradient(140deg,#3b2c43,#1b1b25)}.art.two:before{background:#c18ee4}
+.art.three{background:linear-gradient(140deg,#3b3428,#1b1c23)}.art.three:before{background:#e6c58a}
+.avatar{position:relative;z-index:1;width:82px;height:82px;border-radius:24px;border:1px solid #ffffff55;background:linear-gradient(145deg,#ffffff35,#ffffff08);display:grid;place-items:center;font-size:30px;box-shadow:0 12px 35px #0007}
+.rarity{position:absolute;top:12px;left:12px;z-index:2;border:1px solid #ffffff35;background:#10111699;padding:5px 8px;border-radius:8px;font-size:10px;letter-spacing:1px}
+.card-info{padding:14px}
+.card-title{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card-title strong{font-size:14px}
+.card-title span{font-size:10px;color:var(--muted)}
+.card-info p{font-size:12px;color:var(--muted);margin:7px 0 0}
+.stats{display:flex;gap:12px;margin-top:12px;color:#c7c9d2;font-size:11px}
+.bottom-nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 28px));background:#1b1d26ee;backdrop-filter:blur(16px);border:1px solid #3a3d49;border-radius:18px;padding:9px;display:grid;grid-template-columns:repeat(4,1fr);z-index:10;box-shadow:0 15px 45px #0008}
+.nav-item{border:0;background:none;color:var(--muted);padding:8px 3px;border-radius:12px;font-size:11px}
+.nav-item b{display:block;font-size:18px;margin-bottom:3px}
+.nav-item.active{color:var(--accent);background:#c6a6ff12}
+.toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-140%);background:#292435;border:1px solid #78649e;padding:12px 17px;border-radius:12px;z-index:20;font-size:13px;transition:.25s;box-shadow:0 10px 30px #0008}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:700px){.app{padding:18px 14px 100px}.hero{grid-template-columns:1fr}.hero-copy{min-height:235px;padding:23px}.feature{min-height:155px;padding:20px}.orb{width:140px;height:140px;right:-20px}.quick-grid{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr 1fr}.art{height:120px}.card-info{padding:11px}.card-title{display:block}.card-title span{display:block;margin-top:4px}}
+@media(max-width:420px){.cards{grid-template-columns:1fr}.art{height:145px}.topbar{margin-bottom:22px}.currency{display:none}}
+</style>
+  <link rel="stylesheet" href="assets/global.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script defer src="assets/telegram.js"></script>
+</head>
+<body>
+<nav class="ar-global-nav" aria-label="ANIME REALMS navigation">
+<a href="index.html">⌂ Home</a>
+<a href="anime_realms_summon.html">✦ Summon</a>
+<a href="anime_realms_collection.html">▦ Collection</a>
+<a href="anime_realms_team.html">⚔ Team</a>
+<a href="anime_realms_battle.html">◈ Battle</a>
+<a href="anime_realms_missions.html">✓ Missions</a>
+<a href="anime_realms_player_profile.html">◎ Profile</a>
+<a href="anime_realms_premium_hub.html">✧ Premium</a>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<main class="app">
+  <header class="topbar">
+    <div class="brand"><div class="logo">✦</div><span>ANIME REALMS</span></div>
+    <div class="top-actions">
+      <span class="pill currency">◈ <b>1,250</b></span>
+      <select class="pill" id="language" aria-label="Choose language">
+        <option value="en">EN</option><option value="uz">UZ</option><option value="ru">RU</option>
+      </select>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow" data-i18n="eyebrow">YOUR COLLECTION. YOUR LEGEND.</div>
+      <h1 data-i18n="welcome">Enter the<br>Anime Realms.</h1>
+      <p class="subtitle" data-i18n="intro">Collect characters, build your team and challenge players across the realms.</p>
+      <div class="actions">
+        <button class="primary" data-action="summon" data-i18n="summon">Explore cards</button>
+        <button class="secondary" data-action="battle" data-i18n="battle">Enter battle</button>
+      </div>
+    </div>
+    <aside class="feature">
+      <div class="orb"></div>
+      <div class="feature-content">
+        <div class="eyebrow" data-i18n="season">CURRENT SEASON</div>
+        <div class="feature-number">01</div>
+        <small data-i18n="seasonName">The First Awakening</small>
+      </div>
+      <div class="feature-content"><small data-i18n="seasonNote">A new realm is waiting to be explored.</small></div>
+    </aside>
+  </section>
+
+  <div class="section-head"><h2 data-i18n="activities">Your activities</h2><button class="text-link" data-action="all" data-i18n="viewAll">View all →</button></div>
+  <section class="quick-grid">
+    <button class="quick" data-action="collection"><span class="quick-icon">▧</span><strong data-i18n="collection">Collection</strong><span data-i18n="collectionSub">Your characters</span></button>
+    <button class="quick" data-action="battle"><span class="quick-icon">⚔</span><strong data-i18n="pvp">PvP Arena</strong><span data-i18n="pvpSub">Challenge players</span></button>
+    <button class="quick" data-action="missions"><span class="quick-icon">▤</span><strong data-i18n="missions">Missions</strong><span data-i18n="missionsSub">Earn rewards</span></button>
+    <button class="quick" data-action="ranking"><span class="quick-icon">♛</span><strong data-i18n="ranking">Leaderboard</strong><span data-i18n="rankingSub">Climb the ranks</span></button>
+  </section>
+
+  <div class="section-head"><h2 data-i18n="featured">Featured characters</h2><button class="text-link" data-action="collection" data-i18n="seeCollection">See collection →</button></div>
+  <section class="cards">
+    <article class="card">
+      <div class="art one"><span class="rarity">RARE</span><div class="avatar">❄</div></div>
+      <div class="card-info"><div class="card-title"><strong>AERIN</strong><span data-i18n="original">ORIGINAL HERO</span></div><p data-i18n="aerinDesc">Guardian of the frozen sky</p><div class="stats"><span>⚔ 72</span><span>⬡ 58</span><span>➤ 81</span></div></div>
+    </article>
+    <article class="card">
+      <div class="art two"><span class="rarity">EPIC</span><div class="avatar">✧</div></div>
+      <div class="card-info"><div class="card-title"><strong>NYRA</strong><span data-i18n="original">ORIGINAL HERO</span></div><p data-i18n="nyraDesc">Keeper of the twilight gate</p><div class="stats"><span>⚔ 86</span><span>⬡ 64</span><span>➤ 75</span></div></div>
+    </article>
+    <article class="card">
+      <div class="art three"><span class="rarity">LEGENDARY</span><div class="avatar">☼</div></div>
+      <div class="card-info"><div class="card-title"><strong>KAEL</strong><span data-i18n="original">ORIGINAL HERO</span></div><p data-i18n="kaelDesc">Wielder of the dawn flame</p><div class="stats"><span>⚔ 91</span><span>⬡ 79</span><span>➤ 68</span></div></div>
+    </article>
+  </section>
+</main>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <button class="nav-item active" data-action="home"><b>⌂</b><span data-i18n="home">Home</span></button>
+  <button class="nav-item" data-action="collection"><b>▧</b><span data-i18n="cards">Cards</span></button>
+  <button class="nav-item" data-action="battle"><b>⚔</b><span data-i18n="battleNav">Battle</span></button>
+  <button class="nav-item" data-action="profile"><b>◉</b><span data-i18n="profile">Profile</span></button>
+</nav>
+
+<script>
+const translations={
+ en:{eyebrow:"YOUR COLLECTION. YOUR LEGEND.",welcome:"Enter the<br>Anime Realms.",intro:"Collect characters, build your team and challenge players across the realms.",summon:"Explore cards",battle:"Enter battle",season:"CURRENT SEASON",seasonName:"The First Awakening",seasonNote:"A new realm is waiting to be explored.",activities:"Your activities",viewAll:"View all →",collection:"Collection",collectionSub:"Your characters",pvp:"PvP Arena",pvpSub:"Challenge players",missions:"Missions",missionsSub:"Earn rewards",ranking:"Leaderboard",rankingSub:"Climb the ranks",featured:"Featured characters",seeCollection:"See collection →",original:"ORIGINAL HERO",aerinDesc:"Guardian of the frozen sky",nyraDesc:"Keeper of the twilight gate",kaelDesc:"Wielder of the dawn flame",home:"Home",cards:"Cards",battleNav:"Battle",profile:"Profile"},
+ uz:{eyebrow:"SENING KOLLEKSIYANG. SENING AFSONANG.",welcome:"Anime olamlariga<br>marhamat.",intro:"Personajlarni yig‘, jamoa tuz va boshqa o‘yinchilar bilan bellash.",summon:"Kartalarni ko‘rish",battle:"Jangga kirish",season:"JORIY MAVSUM",seasonName:"Birinchi uyg‘onish",seasonNote:"Yangi olam seni kutmoqda.",activities:"Faoliyatlaring",viewAll:"Barchasi →",collection:"Kolleksiya",collectionSub:"Personajlaring",pvp:"PvP arena",pvpSub:"O‘yinchilar bilan jang",missions:"Topshiriqlar",missionsSub:"Mukofotlarni ol",ranking:"Reyting",rankingSub:"Yuqoriga ko‘taril",featured:"Tavsiya etilgan personajlar",seeCollection:"Kolleksiyani ko‘rish →",original:"ORIGINAL QAHRAMON",aerinDesc:"Muzli osmon qo‘riqchisi",nyraDesc:"Shafaq darvozasi posboni",kaelDesc:"Tong alangasi sohibi",home:"Bosh sahifa",cards:"Kartalar",battleNav:"Jang",profile:"Profil"},
+ ru:{eyebrow:"ТВОЯ КОЛЛЕКЦИЯ. ТВОЯ ЛЕГЕНДА.",welcome:"Добро пожаловать<br>в Anime Realms.",intro:"Собирай персонажей, создавай команду и сражайся с игроками из разных миров.",summon:"Карты",battle:"Начать бой",season:"ТЕКУЩИЙ СЕЗОН",seasonName:"Первое пробуждение",seasonNote:"Новый мир ждёт исследования.",activities:"Твои занятия",viewAll:"Все →",collection:"Коллекция",collectionSub:"Твои персонажи",pvp:"PvP-арена",pvpSub:"Сражайся с игроками",missions:"Задания",missionsSub:"Получай награды",ranking:"Рейтинг",rankingSub:"Поднимайся выше",featured:"Рекомендуемые персонажи",seeCollection:"Открыть коллекцию →",original:"ОРИГИНАЛЬНЫЙ ГЕРОЙ",aerinDesc:"Хранитель ледяного неба",nyraDesc:"Хранительница сумеречных врат",kaelDesc:"Владелец пламени рассвета",home:"Главная",cards:"Карты",battleNav:"Бой",profile:"Профиль"}
+};
+const language=document.getElementById("language");
+function setLanguage(lang){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[lang][key])el.innerHTML=translations[lang][key]});}
+language.addEventListener("change",e=>setLanguage(e.target.value));
+const messages={
+ en:{summon:"Card opening will be added in the next development step.",battle:"PvP battles are not connected yet. This is the home-screen prototype.",collection:"Your collection page is coming next.",missions:"Missions will appear here.",ranking:"The leaderboard will be added later.",profile:"Player profile will be added later.",home:"You are already on the home page.",all:"More game sections are coming soon."},
+ uz:{summon:"Karta ochish funksiyasi keyingi bosqichda qo‘shiladi.",battle:"PvP janglari hali ulanmagan. Bu bosh sahifa prototipi.",collection:"Kolleksiya sahifasini keyingi bosqichda yaratamiz.",missions:"Topshiriqlar shu yerda ko‘rinadi.",ranking:"Reyting jadvali keyinroq qo‘shiladi.",profile:"O‘yinchi profili keyinroq yaratiladi.",home:"Sen bosh sahifadassan.",all:"Yangi bo‘limlar tez orada qo‘shiladi."},
+ ru:{summon:"Открытие карт будет добавлено на следующем этапе.",battle:"PvP-бои пока не подключены. Это прототип главной страницы.",collection:"Страница коллекции появится на следующем этапе.",missions:"Задания появятся здесь.",ranking:"Таблица лидеров будет добавлена позже.",profile:"Профиль игрока будет добавлен позже.",home:"Ты уже на главной странице.",all:"Новые разделы скоро появятся."}
+};
+const toast=document.getElementById("toast");let timer;
+function notify(action){const lang=language.value;toast.textContent=messages[lang][action]||messages[lang].all;toast.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove("show"),2600);}
+document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>{const action=btn.dataset.action;notify(action);if(["home","collection","battle","profile"].includes(action)){document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.action===action));}}));
+setLanguage("en");
+</script>
+</body>
+</html>

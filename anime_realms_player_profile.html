@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANIME REALMS — Player Profile</title>
+<style>
+:root{--bg:#0b0b14;--panel:#171627;--panel2:#211e36;--line:#302b49;--purple:#a184ff;--gold:#ffd27a;--text:#f5f2ff;--muted:#aaa5c0;--green:#7de0b1}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:radial-gradient(ellipse at 50% -10%,#30234f 0,transparent 55%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}main{max-width:920px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.logo{font-weight:900;letter-spacing:2px}.logo span{color:var(--purple)}select,input,button{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}h1{font-size:clamp(27px,5vw,40px);margin:26px 0 5px}.sub{color:var(--muted);margin:0 0 20px}.profile{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(130deg,#282044,#171627 72%)}.avatar{height:150px;width:150px;border-radius:22px;display:grid;place-items:center;font-size:76px;background:linear-gradient(145deg,#49346d,#211c38);border:1px solid #65528f;margin:auto}.avatarTools{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:10px}.avatarTools button{padding:6px 9px;cursor:pointer}.nickname{font-size:26px;font-weight:900;margin:0 0 4px}.idline{font-size:12px;color:var(--muted)}.idline button{font-size:11px;padding:4px 8px;margin-left:5px;cursor:pointer}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.chip{border:1px solid var(--line);background:#211e35;border-radius:99px;padding:6px 10px;font-size:12px}.premium{color:var(--gold);border-color:#685536}.xphead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:14px 0 7px}.bar{height:10px;border-radius:99px;background:#302b43;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#8060ee,#c2a6ff)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{cursor:pointer}.primary{background:linear-gradient(110deg,#7957e9,#ad8cff);border:0;font-weight:800}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.stat,.section{background:linear-gradient(150deg,#1d1b30,#13131f);border:1px solid var(--line);border-radius:17px;padding:16px}.stat small{color:var(--muted);display:block}.stat strong{display:block;font-size:26px;margin-top:5px}.section{margin-top:14px}.section h2{font-size:17px;margin:0 0 13px}.achievements{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.achievement{padding:12px;border-radius:13px;background:#211e35;border:1px solid var(--line)}.achievement .emoji{font-size:25px}.achievement b{display:block;font-size:13px;margin-top:5px}.achievement small{color:var(--muted);font-size:11px}.locked{opacity:.45}.editrow{display:flex;gap:8px;flex-wrap:wrap}.editrow input{flex:1;min-width:150px}.note{font-size:12px;color:var(--muted);line-height:1.5;margin:18px 0}.toast{color:var(--green);font-size:13px;min-height:20px;margin-top:8px}
+@media(max-width:620px){body{padding:13px}.profile{grid-template-columns:1fr;text-align:center}.grid{grid-template-columns:repeat(2,1fr)}.achievements{grid-template-columns:repeat(2,1fr)}.profileInfo{text-align:center}}
+</style>  <link rel="stylesheet" href="assets/global.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script defer src="assets/telegram.js"></script>
+</head>
+<body>
+<nav class="ar-global-nav" aria-label="ANIME REALMS navigation">
+<a href="index.html">⌂ Home</a>
+<a href="anime_realms_summon.html">✦ Summon</a>
+<a href="anime_realms_collection.html">▦ Collection</a>
+<a href="anime_realms_team.html">⚔ Team</a>
+<a href="anime_realms_battle.html">◈ Battle</a>
+<a href="anime_realms_missions.html">✓ Missions</a>
+<a href="anime_realms_player_profile.html">◎ Profile</a>
+<a href="anime_realms_premium_hub.html">✧ Premium</a>
+</nav><main>
+<div class="top"><div class="logo">ANIME <span>REALMS</span></div><select id="lang" aria-label="Language"><option value="uz">O‘zbekcha</option><option value="en">English</option><option value="ru">Русский</option></select></div>
+<h1 id="heading">PLAYER PROFILE</h1><p class="sub" id="subtitle">O‘yinchi sahifang — sening ANIME REALMS’dagi tarixing.</p>
+<section class="profile">
+ <div><div class="avatar" id="avatar">🦊</div><div class="avatarTools"><button data-avatar="🦊">🦊</button><button data-avatar="🐉">🐉</button><button data-avatar="🌙">🌙</button><button data-avatar="⚔️">⚔️</button><button data-avatar="🌸">🌸</button></div></div>
+ <div class="profileInfo">
+  <p class="nickname" id="nickname">Realm Player</p><div class="idline"><span id="idLabel">PLAYER ID:</span> <span id="playerId"></span><button id="copyId">Copy</button></div>
+  <div class="chips"><span class="chip" id="levelChip">⭐ Level 1</span><span class="chip" id="rankChip">🏅 Rookie</span><span class="chip premium" id="premiumChip">💎 Free Player</span></div>
+  <div class="xphead"><span id="xpLabel">EXPERIENCE (XP)</span><span id="xpNumbers">0 / 100 XP</span></div><div class="bar"><div class="fill" id="xpBar"></div></div>
+  <div class="actions"><button class="primary" id="editBtn">✏️ Profilni tahrirlash</button><button id="demoXp">+20 demo XP</button></div>
+  <div id="editor" hidden style="margin-top:12px"><div class="editrow"><input id="nameInput" maxlength="18" placeholder="Nickname (18 belgigacha)"><button class="primary" id="saveName">Saqlash</button></div></div>
+ </div>
+</section>
+<div class="grid">
+ <div class="stat"><small id="sHeroes">🃏 Qahramonlar</small><strong id="heroCount">0</strong></div>
+ <div class="stat"><small id="sBattles">⚔️ Demo janglar</small><strong id="battleCount">0</strong></div>
+ <div class="stat"><small id="sTeam">🛡️ Jamoa kuchi</small><strong id="teamPower">0</strong></div>
+ <div class="stat"><small id="sWins">🏆 G‘alabalar</small><strong id="wins">0</strong></div>
+ <div class="stat"><small id="sJoined">📅 Ro‘yxatdan o‘tish</small><strong id="joined">Today</strong></div>
+ <div class="stat"><small id="sStatus">🌐 Hisob holati</small><strong id="status">Demo</strong></div>
+</div>
+<section class="section"><h2 id="achTitle">🏆 Yutuqlar</h2><div class="achievements">
+ <div class="achievement" id="achFirst"><div class="emoji">🌱</div><b id="a1">Birinchi qadam</b><small id="a1d">Profil yaratildi</small></div>
+ <div class="achievement locked" id="achCollector"><div class="emoji">🃏</div><b id="a2">Kolleksioner</b><small id="a2d">1 ta qahramon to‘pla</small></div>
+ <div class="achievement locked" id="achTeam"><div class="emoji">🛡️</div><b id="a3">Jamoa sardori</b><small id="a3d">Jamoa tuz</small></div>
+</div></section>
+<div class="toast" id="toast" aria-live="polite"></div>
+<p class="note" id="note">Bu hozircha mahalliy demo profil: ma’lumotlar faqat shu brauzerda saqlanadi. Haqiqiy Player ID, login, do‘stlar, onlayn statistika va akkaunt sinxronizatsiyasi uchun server hamda xavfsiz autentifikatsiya kerak. Bu sahifaga haqiqiy ism, telefon yoki parol kiritma.</p>
+</main>
+<script>
+const translations={
+uz:{sub:"O‘yinchi sahifang — sening ANIME REALMS’dagi tarixing.",edit:"✏️ Profilni tahrirlash",save:"Saqlash",copy:"Nusxalash",copied:"ID nusxalandi.",xp:"TAJRIBA (XP)",heroes:"🃏 Qahramonlar",battles:"⚔️ Demo janglar",team:"🛡️ Jamoa kuchi",wins:"🏆 G‘alabalar",joined:"📅 Profil yaratilgan",status:"🌐 Hisob holati",today:"Bugun",demo:"Demo",ach:"🏆 Yutuqlar",a1:"Birinchi qadam",a1d:"Profil yaratildi",a2:"Kolleksioner",a2d:"1 ta qahramon to‘pla",a3:"Jamoa sardori",a3d:"Jamoa tuz",note:"Bu hozircha mahalliy demo profil: ma’lumotlar faqat shu brauzerda saqlanadi. Haqiqiy Player ID, login, do‘stlar, onlayn statistika va akkaunt sinxronizatsiyasi uchun server hamda xavfsiz autentifikatsiya kerak. Bu sahifaga haqiqiy ism, telefon yoki parol kiritma.",free:"💎 Bepul o‘yinchi",rank:"🏅 Yangi boshlovchi",placeholder:"Nickname (18 belgigacha)",xpadded:"20 demo XP qo‘shildi."},
+en:{sub:"Your player page — your story in ANIME REALMS.",edit:"✏️ Edit profile",save:"Save",copy:"Copy",copied:"Player ID copied.",xp:"EXPERIENCE (XP)",heroes:"🃏 Heroes",battles:"⚔️ Demo battles",team:"🛡️ Team power",wins:"🏆 Wins",joined:"📅 Profile created",status:"🌐 Account status",today:"Today",demo:"Demo",ach:"🏆 Achievements",a1:"First step",a1d:"Profile created",a2:"Collector",a2d:"Collect 1 hero",a3:"Team captain",a3d:"Build a team",note:"This is a local demo profile: data is stored only in this browser. A real Player ID, login, friends, online stats and account sync require a server and secure authentication. Do not enter your real name, phone number or password here.",free:"💎 Free player",rank:"🏅 Rookie",placeholder:"Nickname (up to 18 chars)",xpadded:"Added 20 demo XP."},
+ru:{sub:"Страница игрока — твоя история в ANIME REALMS.",edit:"✏️ Изменить профиль",save:"Сохранить",copy:"Копировать",copied:"ID игрока скопирован.",xp:"ОПЫТ (XP)",heroes:"🃏 Герои",battles:"⚔️ Демо-бои",team:"🛡️ Сила команды",wins:"🏆 Победы",joined:"📅 Профиль создан",status:"🌐 Статус аккаунта",today:"Сегодня",demo:"Демо",ach:"🏆 Достижения",a1:"Первый шаг",a1d:"Профиль создан",a2:"Коллекционер",a2d:"Собери 1 героя",a3:"Капитан команды",a3d:"Создай команду",note:"Это локальный демо-профиль: данные хранятся только в этом браузере. Для настоящего ID, входа, друзей, онлайн-статистики и синхронизации нужен сервер и безопасная аутентификация. Не вводи здесь настоящее имя, телефон или пароль.",free:"💎 Бесплатный игрок",rank:"🏅 Новичок",placeholder:"Никнейм (до 18 символов)",xpadded:"Добавлено 20 демо XP."}
+};
+const $=id=>document.getElementById(id);let lang="uz",xp=0,level=1;
+function get(key,fallback){try{let v=localStorage.getItem("arPlayer_"+key);return v===null?fallback:v}catch(e){return fallback}}
+function put(key,val){try{localStorage.setItem("arPlayer_"+key,val)}catch(e){}}
+function getJSON(key,fallback){try{return JSON.parse(localStorage.getItem(key)||"")}catch(e){return fallback}}
+let playerId=get("id","AR-"+Math.random().toString(36).slice(2,8).toUpperCase());put("id",playerId);
+function toast(s){$("toast").textContent=s}
+function stats(){let collection=getJSON("animeRealmsCollection",[]);let team=getJSON("animeRealmsTeam",[]);let count=Array.isArray(collection)?collection.length:0;let power=0;if(Array.isArray(team))team.forEach(c=>{if(typeof c==="object"&&c)power+=(+c.atk||0)+(+c.def||0)+(+c.spd||0)});$("heroCount").textContent=count;$("teamPower").textContent=power;$("achCollector").classList.toggle("locked",count<1);$("achTeam").classList.toggle("locked",team.length<1);}
+function refresh(){level=Math.floor(xp/100)+1;let rem=xp%100;$("levelChip").textContent="⭐ Level "+level;$("xpNumbers").textContent=rem+" / 100 XP";$("xpBar").style.width=rem+"%";$("nickname").textContent=get("name","Realm Player");$("avatar").textContent=get("avatar","🦊");$("playerId").textContent=playerId;$("premiumChip").textContent=T().free;$("rankChip").textContent=T().rank;stats();}
+function T(){return translations[lang]}
+function setLanguage(){let w=T();$("subtitle").textContent=w.sub;$("editBtn").textContent=w.edit;$("saveName").textContent=w.save;$("copyId").textContent=w.copy;$("xpLabel").textContent=w.xp;$("sHeroes").textContent=w.heroes;$("sBattles").textContent=w.battles;$("sTeam").textContent=w.team;$("sWins").textContent=w.wins;$("sJoined").textContent=w.joined;$("sStatus").textContent=w.status;$("joined").textContent=w.today;$("status").textContent=w.demo;$("achTitle").textContent=w.ach;$("a1").textContent=w.a1;$("a1d").textContent=w.a1d;$("a2").textContent=w.a2;$("a2d").textContent=w.a2d;$("a3").textContent=w.a3;$("a3d").textContent=w.a3d;$("note").textContent=w.note;$("nameInput").placeholder=w.placeholder;refresh();}
+document.querySelectorAll("[data-avatar]").forEach(b=>b.onclick=()=>{put("avatar",b.dataset.avatar);refresh();toast("");});
+$("editBtn").onclick=()=>{$("editor").hidden=!$("editor").hidden;$("nameInput").value=get("name","Realm Player");};
+$("saveName").onclick=()=>{let n=$("nameInput").value.trim().replace(/[<>]/g,"").slice(0,18);if(!n){toast("Nickname kiriting.");return;}put("name",n);$("editor").hidden=true;refresh();toast("Nickname saqlandi.");};
+$("demoXp").onclick=()=>{xp+=20;put("xp",xp);refresh();toast(T().xpadded);};
+$("copyId").onclick=()=>{let txt=playerId;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast(T().copied)).catch(()=>toast(txt));}else toast(txt);};
+$("lang").onchange=e=>{lang=e.target.value;setLanguage();};
+xp=Number(get("xp","0"))||0;setLanguage();
+</script></body></html>

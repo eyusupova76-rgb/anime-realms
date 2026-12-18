@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANIME REALMS — Missions</title>
+<style>
+:root{--bg:#0b0b14;--panel:#171627;--panel2:#211e36;--line:#302b49;--purple:#a184ff;--gold:#ffd27a;--text:#f5f2ff;--muted:#aaa5c0;--green:#7de0b1}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:radial-gradient(ellipse at 50% -10%,#30234f 0,transparent 55%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}main{max-width:900px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.logo{font-weight:900;letter-spacing:2px}.logo span{color:var(--purple)}select,button{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}h1{font-size:clamp(28px,5vw,42px);margin:27px 0 5px}.sub{color:var(--muted);margin:0 0 20px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:12px}.box{background:linear-gradient(140deg,#25203d,#171627);border:1px solid var(--line);border-radius:18px;padding:17px}.box small{color:var(--muted)}.box strong{display:block;font-size:25px;margin-top:5px}.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}.tab{cursor:pointer}.tab.active{background:linear-gradient(110deg,#7957e9,#ad8cff);border-color:transparent}.mission{display:flex;align-items:center;gap:13px;padding:15px;margin:10px 0;background:linear-gradient(145deg,#1d1b30,#13131f);border:1px solid var(--line);border-radius:16px}.icon{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center;background:#30264a;font-size:26px}.info{flex:1;min-width:0}.info b{display:block}.info small{display:block;color:var(--muted);margin-top:4px}.reward{font-size:12px;color:var(--gold);margin-top:7px}.mission button{cursor:pointer;white-space:nowrap}.mission button:disabled{opacity:.5;cursor:default}.progress{height:7px;background:#302b43;border-radius:99px;margin-top:9px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#8060ee,#c2a6ff);width:0}.notice{margin-top:18px;padding:13px;border:1px solid #51452d;background:#282218;border-radius:14px;color:#d9cba9;font-size:12px;line-height:1.5}.toast{color:var(--green);font-size:13px;min-height:22px;margin-top:12px}.empty{color:var(--muted);padding:20px;text-align:center}@media(max-width:550px){body{padding:13px}.mission{align-items:flex-start;flex-wrap:wrap}.mission button{margin-left:65px}.summary{grid-template-columns:1fr 1fr}}
+</style>  <link rel="stylesheet" href="assets/global.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script defer src="assets/telegram.js"></script>
+</head>
+<body>
+<nav class="ar-global-nav" aria-label="ANIME REALMS navigation">
+<a href="index.html">⌂ Home</a>
+<a href="anime_realms_summon.html">✦ Summon</a>
+<a href="anime_realms_collection.html">▦ Collection</a>
+<a href="anime_realms_team.html">⚔ Team</a>
+<a href="anime_realms_battle.html">◈ Battle</a>
+<a href="anime_realms_missions.html">✓ Missions</a>
+<a href="anime_realms_player_profile.html">◎ Profile</a>
+<a href="anime_realms_premium_hub.html">✧ Premium</a>
+</nav><main>
+<div class="top"><div class="logo">ANIME <span>REALMS</span></div><select id="lang"><option value="uz">O‘zbekcha</option><option value="en">English</option><option value="ru">Русский</option></select></div>
+<h1 id="title">MISSIONS</h1><p class="sub" id="subtitle">Topshiriqlarni bajar, XP yig‘ va yangi darajalarga erish.</p>
+<div class="summary"><div class="box"><small id="xpLabel">JAMI XP</small><strong id="xpTotal">0</strong></div><div class="box"><small id="doneLabel">BAJARILGAN TOPSHIRIQLAR</small><strong id="doneTotal">0 / 6</strong></div></div>
+<div class="tabs"><button class="tab active" data-tab="daily" id="dailyTab">☀️ Kundalik</button><button class="tab" data-tab="weekly" id="weeklyTab">📅 Haftalik</button></div>
+<section id="missionList"></section><div class="toast" id="toast" aria-live="polite"></div>
+<div class="notice" id="notice">Bu bepul demo topshiriqlar tizimi. Mukofotlar faqat demo XP; haqiqiy pul, xarid yoki pullik tasodifiy mukofot yo‘q. Vazifalar holati shu brauzerda saqlanadi. Hozircha kunlik/haftalik reset server vaqtiga bog‘lanmagan.</div>
+</main>
+<script>
+const data={
+uz:{sub:"Topshiriqlarni bajar, XP yig‘ va yangi darajalarga erish.",xp:"JAMI XP",done:"BAJARILGAN TOPSHIRIQLAR",daily:"☀️ Kundalik",weekly:"📅 Haftalik",claim:"Mukofotni olish",claimed:"Bajarildi ✓",progress:"Jarayon",notice:"Bu bepul demo topshiriqlar tizimi. Mukofotlar faqat demo XP; haqiqiy pul, xarid yoki pullik tasodifiy mukofot yo‘q. Vazifalar holati shu brauzerda saqlanadi. Hozircha kunlik/haftalik reset server vaqtiga bog‘lanmagan.",msg:"Topshiriq bajarildi! ",xpmsg:" XP qo‘shildi.",dailyTasks:[["🔑","O‘yinga xush kelibsan","Missions sahifasini ko‘rib chiq",20],["🃏","Kolleksiyangni tekshir","Collection sahifasiga kir",25],["🛡️","Jamoa tuz","Team Builder sahifasida jamoa yarat",30]],weeklyTasks:[["⚔️","Mashq jangchisi","Battle sahifasida jangni sinab ko‘r",50],["🌟","Qahramon izlovchi","Kolleksiyangga kamida bitta qahramon qo‘sh",60],["🎨","O‘z uslubing","Player Profile sahifasida avataringni tanla",40]]},
+en:{sub:"Complete missions, earn XP and reach new levels.",xp:"TOTAL XP",done:"MISSIONS COMPLETED",daily:"☀️ Daily",weekly:"📅 Weekly",claim:"Claim reward",claimed:"Completed ✓",progress:"Progress",notice:"This is a free demo mission system. Rewards are demo XP only; there is no real money, purchase or paid random reward. Mission status is stored in this browser. Daily/weekly resets are not yet linked to server time.",msg:"Mission completed! ",xpmsg:" XP added.",dailyTasks:[["🔑","Welcome to the game","Visit the Missions page",20],["🃏","Check your collection","Open the Collection page",25],["🛡️","Build a team","Create a team in Team Builder",30]],weeklyTasks:[["⚔️","Training fighter","Try a battle on the Battle page",50],["🌟","Hero seeker","Add at least one hero to your collection",60],["🎨","Your style","Choose an avatar on Player Profile",40]]},
+ru:{sub:"Выполняй задания, получай XP и открывай новые уровни.",xp:"ВСЕГО XP",done:"ВЫПОЛНЕНО ЗАДАНИЙ",daily:"☀️ Ежедневные",weekly:"📅 Еженедельные",claim:"Получить награду",claimed:"Выполнено ✓",progress:"Прогресс",notice:"Это бесплатная демо-система заданий. Награды — только демо XP; реальных денег, покупок и платных случайных наград нет. Статус заданий хранится в этом браузере. Сброс заданий пока не синхронизирован с серверным временем.",msg:"Задание выполнено! ",xpmsg:" XP добавлено.",dailyTasks:[["🔑","Добро пожаловать","Открой страницу заданий",20],["🃏","Проверь коллекцию","Открой страницу Collection",25],["🛡️","Создай команду","Собери команду в Team Builder",30]],weeklyTasks:[["⚔️","Тренировочный боец","Попробуй бой на странице Battle",50],["🌟","Искатель героев","Добавь хотя бы одного героя в коллекцию",60],["🎨","Твой стиль","Выбери аватар в Player Profile",40]]}
+};
+const $=id=>document.getElementById(id);let lang="uz",tab="daily";
+function read(key,def){try{let x=localStorage.getItem(key);return x===null?def:JSON.parse(x)}catch(e){return def}}
+function write(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
+function xp(){let n=Number(localStorage.getItem("arPlayer_xp")||0);return Number.isFinite(n)?n:0}
+function tasks(){return tab==="daily"?data[lang].dailyTasks:data[lang].weeklyTasks}
+function render(){let d=data[lang],list=tasks(),key="arMissions_"+tab,done=read(key,[]);$("missionList").innerHTML="";list.forEach((t,i)=>{let isDone=done.includes(i);let el=document.createElement("article");el.className="mission";let icon=document.createElement("div");icon.className="icon";icon.textContent=t[0];let info=document.createElement("div");info.className="info";let b=document.createElement("b");b.textContent=t[1];let sm=document.createElement("small");sm.textContent=t[2];let rw=document.createElement("div");rw.className="reward";rw.textContent="✨ +"+t[3]+" XP";let btn=document.createElement("button");btn.textContent=isDone?d.claimed:d.claim;btn.disabled=isDone;btn.onclick=()=>claim(i);info.append(b,sm,rw);el.append(icon,info,btn);$("missionList").append(el);});let count=read("arMissions_daily",[]).length+read("arMissions_weekly",[]).length;$("xpTotal").textContent=xp();$("doneTotal").textContent=count+" / 6";$("xpLabel").textContent=d.xp;$("doneLabel").textContent=d.done;$("subtitle").textContent=d.sub;$("dailyTab").textContent=d.daily;$("weeklyTab").textContent=d.weekly;$("notice").textContent=d.notice;}
+function claim(i){let key="arMissions_"+tab,done=read(key,[]);if(done.includes(i))return;done.push(i);write(key,done);let amount=tasks()[i][3];localStorage.setItem("arPlayer_xp",String(xp()+amount));$("toast").textContent=data[lang].msg+amount+data[lang].xpmsg;render();}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));$("toast").textContent="";render();});
+$("lang").onchange=e=>{lang=e.target.value;render();};render();
+</script></body></html>

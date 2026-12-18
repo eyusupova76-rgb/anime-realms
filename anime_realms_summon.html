@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101116">
+<title>ANIME REALMS — Summon</title>
+<style>
+:root{--bg:#101116;--panel:#191b23;--line:#343642;--text:#f5f5f7;--muted:#a3a6b2;--accent:#c6a6ff;--gold:#e7c98c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#3b2b55 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+.app{max-width:850px;margin:auto;padding:22px 16px 100px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.brand{font-weight:800;letter-spacing:2px;display:flex;gap:10px;align-items:center}.logo{width:36px;height:36px;border:1px solid #66528d;border-radius:11px;display:grid;place-items:center;color:var(--accent)}button,select{font:inherit}.pill{background:var(--panel);border:1px solid var(--line);border-radius:11px;color:var(--text);padding:9px 12px}
+h1{font-size:clamp(30px,6vw,44px);letter-spacing:-1.5px;margin:0 0 8px}.muted{color:var(--muted);font-size:14px;line-height:1.55}.intro{text-align:center;margin:28px 0 22px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:700}
+.banner{background:linear-gradient(135deg,#242132,#191b23);border:1px solid #40364f;border-radius:22px;padding:22px;text-align:center;position:relative;overflow:hidden}
+.portal{width:150px;height:150px;border-radius:50%;margin:12px auto 18px;background:radial-gradient(circle at 50% 50%,#f1eaff 0 4%,#b89be8 8%,#7052a2 26%,#322746 55%,#1b1b24 70%);box-shadow:0 0 55px #a67ce977, inset 0 0 25px #fff5;display:grid;place-items:center;font-size:42px;transition:transform .5s,filter .5s}
+.portal.opening{transform:scale(1.12) rotate(25deg);filter:brightness(1.7)}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:12px;padding:13px 19px;font-weight:750}.primary{background:var(--accent);color:#191421}.secondary{background:#ffffff0b;border:1px solid #ffffff24;color:var(--text)}
+.notice{font-size:11px;color:var(--muted);margin-top:13px}
+.result{display:none;margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card-art{width:155px;height:205px;margin:0 auto 14px;border-radius:17px;border:1px solid #ffffff55;display:flex;align-items:center;justify-content:center;font-size:55px;box-shadow:0 12px 40px #0008}
+.common{background:linear-gradient(145deg,#454956,#22252e)}.rare{background:linear-gradient(145deg,#2c648b,#1b263a)}.epic{background:linear-gradient(145deg,#754b9d,#30203e)}.legendary{background:linear-gradient(145deg,#a67b37,#49351f)}
+.rarity{display:inline-block;border:1px solid #ffffff35;border-radius:8px;padding:5px 9px;font-size:10px;letter-spacing:1.5px;margin-bottom:8px}
+.name{font-size:23px;font-weight:800;letter-spacing:1px}.result p{color:var(--muted);font-size:13px}
+.odds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.odd{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 5px;text-align:center}.odd b{display:block;font-size:15px}.odd small{font-size:10px;color:var(--muted)}
+.section{margin-top:28px}.section h2{font-size:17px;margin:0 0 12px}.rules{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;color:var(--muted);font-size:12px;line-height:1.6}
+.back{display:inline-block;color:var(--accent);text-decoration:none;font-size:13px;margin-bottom:18px}
+.toast{position:fixed;top:15px;left:50%;transform:translate(-50%,-150%);background:#292435;border:1px solid #78649e;border-radius:12px;padding:11px 15px;font-size:13px;transition:.25s;z-index:5}.toast.show{transform:translate(-50%,0)}
+@media(max-width:450px){.odds{grid-template-columns:repeat(2,1fr)}.banner{padding:18px}.portal{width:130px;height:130px}}
+</style>
+  <link rel="stylesheet" href="assets/global.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script defer src="assets/telegram.js"></script>
+</head>
+<body>
+<nav class="ar-global-nav" aria-label="ANIME REALMS navigation">
+<a href="index.html">⌂ Home</a>
+<a href="anime_realms_summon.html">✦ Summon</a>
+<a href="anime_realms_collection.html">▦ Collection</a>
+<a href="anime_realms_team.html">⚔ Team</a>
+<a href="anime_realms_battle.html">◈ Battle</a>
+<a href="anime_realms_missions.html">✓ Missions</a>
+<a href="anime_realms_player_profile.html">◎ Profile</a>
+<a href="anime_realms_premium_hub.html">✧ Premium</a>
+</nav>
+<div class="toast" id="toast"></div>
+<main class="app">
+<header class="top">
+  <div class="brand"><div class="logo">✦</div> ANIME REALMS</div>
+  <select class="pill" id="language" aria-label="Language"><option value="en">EN</option><option value="uz">UZ</option><option value="ru">RU</option></select>
+</header>
+<a class="back" href="anime_realms_home.html">← <span data-t="back">Back to home</span></a>
+<section class="intro">
+  <div class="eyebrow" data-t="eyebrow">THE SUMMONING GATE</div>
+  <h1 data-t="title">Discover your next hero.</h1>
+  <div class="muted" data-t="desc">Open a free demo summon and reveal a character from the realms.</div>
+</section>
+<section class="banner">
+  <div class="portal" id="portal">✦</div>
+  <div class="eyebrow" data-t="free">FREE DEMO SUMMON</div>
+  <h2 data-t="gate">The Gate of Possibilities</h2>
+  <div class="muted" data-t="hint">A character will be selected using the published demo rates below.</div>
+  <div class="actions">
+    <button class="btn primary" id="summonBtn" data-t="open">Open 1 free card</button>
+    <button class="btn secondary" id="resetBtn" data-t="reset">Reset demo</button>
+  </div>
+  <div class="notice" data-t="demo">Prototype only: no payment, no real account, and no saved collection.</div>
+</section>
+<section class="result" id="result" aria-live="polite">
+  <div class="card-art" id="cardArt">✧</div>
+  <div class="rarity" id="rarity">RARE</div>
+  <div class="name" id="charName">NYRA</div>
+  <p id="charDesc">Keeper of the twilight gate</p>
+  <div class="muted" id="stats">ATK 86 · DEF 64 · SPD 75</div>
+</section>
+<section class="section">
+  <h2 data-t="rates">Published demo rates</h2>
+  <div class="odds">
+    <div class="odd"><b>55%</b><small>COMMON</small></div>
+    <div class="odd"><b>28%</b><small>RARE</small></div>
+    <div class="odd"><b>13%</b><small>EPIC</small></div>
+    <div class="odd"><b>4%</b><small>LEGENDARY</small></div>
+  </div>
+</section>
+<section class="section">
+  <h2 data-t="about">About this prototype</h2>
+  <div class="rules" data-t="rules">This page uses original placeholder heroes created for the prototype. The summon is free and only demonstrates the card reveal interaction. Results are not saved between page reloads. Before a public release, the game needs a secure server-side random system, a real collection database, transparent rules, and permission for any third-party anime characters or artwork.</div>
+</section>
+</main>
+<script>
+const i18n={
+en:{back:"Back to home",eyebrow:"THE SUMMONING GATE",title:"Discover your next hero.",desc:"Open a free demo summon and reveal a character from the realms.",free:"FREE DEMO SUMMON",gate:"The Gate of Possibilities",hint:"A character will be selected using the published demo rates below.",open:"Open 1 free card",reset:"Reset demo",demo:"Prototype only: no payment, no real account, and no saved collection.",rates:"Published demo rates",about:"About this prototype",rules:"This page uses original placeholder heroes created for the prototype. The summon is free and only demonstrates the card reveal interaction. Results are not saved between page reloads. Before a public release, the game needs a secure server-side random system, a real collection database, transparent rules, and permission for any third-party anime characters or artwork.",again:"Open another free demo card"},
+uz:{back:"Bosh sahifaga qaytish",eyebrow:"KARTALAR DARVOZASI",title:"Keyingi qahramoningni kashf et.",desc:"Bepul demo karta och va olamlardan bir personajni kashf et.",free:"BEPUL DEMO KARTA",gate:"Imkoniyatlar darvozasi",hint:"Personaj quyida ko‘rsatilgan demo ehtimollari asosida tanlanadi.",open:"1 ta bepul karta ochish",reset:"Demoni tiklash",demo:"Faqat prototip: to‘lov yo‘q, haqiqiy akkaunt yo‘q, kolleksiya saqlanmaydi.",rates:"Ochiq ko‘rsatilgan demo ehtimollari",about:"Prototip haqida",rules:"Bu sahifada prototip uchun yaratilgan original vaqtinchalik qahramonlar ishlatiladi. Karta ochish bepul va faqat kartani ko‘rsatish animatsiyasini namoyish etadi. Sahifa yangilanganda natijalar saqlanmaydi. Ommaga chiqarishdan oldin xavfsiz serverdagi tasodifiy tanlash tizimi, kolleksiya bazasi, shaffof qoidalar va uchinchi tomon anime personajlari yoki rasmlari uchun ruxsat kerak.",again:"Yana bitta bepul demo karta ochish"},
+ru:{back:"На главную",eyebrow:"ВОРОТА ПРИЗЫВА",title:"Открой своего следующего героя.",desc:"Открой бесплатную демо-карту и найди персонажа из миров.",free:"БЕСПЛАТНЫЙ ДЕМО-ПРИЗЫВ",gate:"Врата возможностей",hint:"Персонаж выбирается согласно опубликованным демо-вероятностям ниже.",open:"Открыть 1 бесплатную карту",reset:"Сбросить демо",demo:"Только прототип: без оплаты, реального аккаунта и сохранённой коллекции.",rates:"Опубликованные демо-вероятности",about:"Об этом прототипе",rules:"На странице используются оригинальные временные герои, созданные для прототипа. Призыв бесплатный и демонстрирует только анимацию открытия карты. Результаты не сохраняются после перезагрузки. Перед публичным запуском игре понадобятся безопасная серверная система случайного выбора, база коллекций, прозрачные правила и разрешения на сторонних персонажей или изображения аниме.",again:"Открыть ещё одну бесплатную демо-карту"}
+};
+const heroes=[
+{name:"AERIN",rarity:"COMMON",desc:{en:"Guardian of the frozen sky",uz:"Muzli osmon qo‘riqchisi",ru:"Хранитель ледяного неба"},icon:"❄",atk:48,def:54,spd:61,cls:"common",weight:55},
+{name:"SORA",rarity:"COMMON",desc:{en:"Wanderer of the quiet valleys",uz:"Sokin vodiylar sayyohi",ru:"Странник тихих долин"},icon:"☁",atk:51,def:49,spd:58,cls:"common",weight:0},
+{name:"NYRA",rarity:"RARE",desc:{en:"Keeper of the twilight gate",uz:"Shafaq darvozasi posboni",ru:"Хранительница сумеречных врат"},icon:"✧",atk:86,def:64,spd:75,cls:"rare",weight:28},
+{name:"REN",rarity:"EPIC",desc:{en:"Blade of the crimson moon",uz:"Qirmizi oy qilichi",ru:"Клинок багровой луны"},icon:"☾",atk:88,def:73,spd:91,cls:"epic",weight:13},
+{name:"KAEL",rarity:"LEGENDARY",desc:{en:"Wielder of the dawn flame",uz:"Tong alangasi sohibi",ru:"Владелец пламени рассвета"},icon:"☼",atk:97,def:89,spd:82,cls:"legendary",weight:4}
+];
+let lang="en",opening=false;
+const $=id=>document.getElementById(id);
+function setLang(v){lang=v;document.documentElement.lang=v;document.querySelectorAll("[data-t]").forEach(el=>{const k=el.dataset.t;el.textContent=i18n[v][k]||el.textContent});$("summonBtn").textContent=i18n[v].open}
+$("language").addEventListener("change",e=>setLang(e.target.value));
+function pick(){const r=Math.random()*100;if(r<4)return heroes[4];if(r<17)return heroes[3];if(r<45)return heroes[2];if(r<100)return heroes[Math.random()<.5?0:1]}
+$("summonBtn").addEventListener("click",()=>{
+ if(opening)return;opening=true;$("summonBtn").disabled=true;$("result").style.display="none";$("portal").classList.add("opening");
+ setTimeout(()=>{const h=pick();$("portal").classList.remove("opening");$("cardArt").className="card-art "+h.cls;$("cardArt").textContent=h.icon;$("rarity").textContent=h.rarity;$("charName").textContent=h.name;$("charDesc").textContent=h.desc[lang];$("stats").textContent=`ATK ${h.atk} · DEF ${h.def} · SPD ${h.spd}`;$("result").style.display="block";
+ const saved=JSON.parse(localStorage.getItem("animeRealmsCollection")||"[]");
+ saved.push({name:h.name,rarity:h.rarity,desc:h.desc[lang],icon:h.icon,atk:h.atk,def:h.def,spd:h.spd,cls:h.cls,addedAt:Date.now()});
+ localStorage.setItem("animeRealmsCollection",JSON.stringify(saved));
+ $("summonBtn").textContent=i18n[lang].again;$("summonBtn").disabled=false;opening=false;},850);
+});
+$("resetBtn").addEventListener("click",()=>{$("result").style.display="none";$("portal").classList.remove("opening");$("summonBtn").textContent=i18n[lang].open;});
+setLang("en");
+</script>
+</body></html>

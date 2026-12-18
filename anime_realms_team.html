@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANIME REALMS — Team Builder</title>
+<style>
+:root{--bg:#0b0b14;--panel:#151525;--panel2:#1c1c31;--text:#f5f4ff;--muted:#a5a3bd;--accent:#9b7bff;--line:#302d49;--good:#69dfb1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -15%,#29204c 0,transparent 42%),var(--bg);color:var(--text);font:15px system-ui,Arial,sans-serif}
+main{max-width:760px;margin:auto;padding:22px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-weight:900;letter-spacing:2px}.logo span{color:var(--accent)}select,button{font:inherit;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);padding:10px 12px}
+h1{font-size:clamp(26px,6vw,38px);margin:28px 0 6px}.sub{color:var(--muted);margin:0 0 20px}
+.summary{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,#292044,#17172a);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:18px}
+.power{font-size:26px;font-weight:850;color:var(--good)}.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.slot{min-height:130px;background:var(--panel);border:1px dashed #514879;border-radius:16px;padding:12px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.slot .num{color:var(--muted);font-size:12px}.slot .portrait{font-size:30px}.slot strong{font-size:13px;overflow-wrap:anywhere}.slot button{padding:6px;font-size:12px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.section-title h2{font-size:18px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px;display:flex;flex-direction:column;gap:7px}
+.card .portrait{font-size:34px}.rarity{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:1px}.stats{font-size:12px;color:var(--muted)}
+.card button{margin-top:4px;background:#30254f;border-color:#57448a}
+.empty{padding:24px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.primary{background:var(--accent);color:#120d20;border:0;font-weight:800}.notice{color:var(--muted);font-size:12px;line-height:1.5;margin-top:18px}
+@media(max-width:420px){.slots{gap:6px}.slot{padding:7px;min-height:118px}.slot strong{font-size:11px}}
+</style>  <link rel="stylesheet" href="assets/global.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script defer src="assets/telegram.js"></script>
+</head>
+<body>
+<nav class="ar-global-nav" aria-label="ANIME REALMS navigation">
+<a href="index.html">⌂ Home</a>
+<a href="anime_realms_summon.html">✦ Summon</a>
+<a href="anime_realms_collection.html">▦ Collection</a>
+<a href="anime_realms_team.html">⚔ Team</a>
+<a href="anime_realms_battle.html">◈ Battle</a>
+<a href="anime_realms_missions.html">✓ Missions</a>
+<a href="anime_realms_player_profile.html">◎ Profile</a>
+<a href="anime_realms_premium_hub.html">✧ Premium</a>
+</nav><main>
+<div class="top"><div class="logo">ANIME <span>REALMS</span></div><select id="lang" aria-label="Language"><option value="uz">UZ</option><option value="en">EN</option><option value="ru">RU</option></select></div>
+<h1 id="title">Jang jamoasi</h1><p class="sub" id="subtitle">Uchta qahramonni tanla va jamoangni tuz.</p>
+<div class="summary"><div><div id="powerLabel">Jamoa kuchi</div><div class="power" id="power">0</div></div><div><strong id="count">0 / 3</strong><div class="sub" style="margin:3px 0 0" id="countLabel">tanlangan</div></div></div>
+<div class="slots" id="slots"></div>
+<div class="section-title"><h2 id="rosterTitle">Mening qahramonlarim</h2><span class="sub" id="hint" style="margin:0">3 tagacha</span></div>
+<div id="roster"></div>
+<div class="actions"><button class="primary" id="save">Jamoani saqlash</button><button id="clear">Tozalash</button><button id="back">Collection</button></div>
+<p class="notice" id="notice">Bu hozircha mahalliy demo: jamoa shu brauzerda saqlanadi. Haqiqiy PvP, boshqa o‘yinchilar bilan ulanish va akkauntlar uchun server kerak bo‘ladi.</p>
+</main>
+<script>
+const words={
+uz:{title:"Jang jamoasi",subtitle:"Uchta qahramonni tanla va jamoangni tuz.",power:"Jamoa kuchi",chosen:"tanlangan",roster:"Mening qahramonlarim",hint:"3 tagacha",add:"Jamoaga qo‘sh",remove:"Olib tashla",save:"Jamoani saqlash",saved:"Jamoa saqlandi!",clear:"Tozalash",empty:"Hozircha qahramon yo‘q. Avval bepul demo karta och.",back:"Collection",notice:"Bu hozircha mahalliy demo: jamoa shu brauzerda saqlanadi. Haqiqiy PvP, boshqa o‘yinchilar bilan ulanish va akkauntlar uchun server kerak bo‘ladi.",slot:"Joy"},
+en:{title:"Battle Team",subtitle:"Choose up to three heroes for your team.",power:"Team power",chosen:"selected",roster:"My heroes",hint:"Up to 3",add:"Add to team",remove:"Remove",save:"Save team",saved:"Team saved!",clear:"Clear",empty:"No heroes yet. Open a free demo card first.",back:"Collection",notice:"This is a local demo: your team is saved in this browser. Real PvP, player matchmaking and accounts require a server.",slot:"Slot"},
+ru:{title:"Боевая команда",subtitle:"Выбери до трёх героев для своей команды.",power:"Сила команды",chosen:"выбрано",roster:"Мои герои",hint:"До 3",add:"В команду",remove:"Убрать",save:"Сохранить команду",saved:"Команда сохранена!",clear:"Очистить",empty:"Героев пока нет. Сначала открой бесплатную демо-карту.",back:"Коллекция",notice:"Пока это локальная демо-версия: команда сохраняется в этом браузере. Для PvP, подбора игроков и аккаунтов нужен сервер.",slot:"Место"}
+};
+const $=id=>document.getElementById(id);let lang="uz";
+let heroes=[];try{heroes=JSON.parse(localStorage.getItem("animeRealmsCollection")||"[]")}catch(e){heroes=[]}
+let team=[];try{team=JSON.parse(localStorage.getItem("animeRealmsTeam")||"[]")}catch(e){team=[]}
+const idOf=h=>String(h.id??h.name??h.character??JSON.stringify(h));
+const nameOf=h=>h.name||h.character||h.title||"Unknown Hero";
+const iconOf=h=>h.emoji||h.portrait||"✦";
+const rarityOf=h=>h.rarity||"Common";
+const total=h=>Number(h.atk||h.ATK||0)+Number(h.def||h.DEF||0)+Number(h.spd||h.SPD||0);
+function render(){
+ const w=words[lang];["title","subtitle","powerLabel","rosterTitle","hint","notice"].forEach(k=>$(k).textContent=w[k]);
+ $("countLabel").textContent=w.chosen;$("save").textContent=w.save;$("clear").textContent=w.clear;$("back").textContent=w.back;
+ $("count").textContent=team.length+" / 3";$("power").textContent=team.reduce((s,h)=>s+total(h),0);
+ $("slots").innerHTML=Array.from({length:3},(_,i)=>{let h=team[i];return `<div class="slot"><div class="num">${w.slot} ${i+1}</div>${h?`<div class="portrait">${iconOf(h)}</div><strong>${nameOf(h)}</strong><button data-remove="${i}">${w.remove}</button>`:`<div class="portrait">＋</div><span class="sub">—</span>`}</div>`}).join("");
+ document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{team.splice(+b.dataset.remove,1);render()});
+ if(!heroes.length){$("roster").innerHTML=`<div class="empty">${w.empty}<br><br><a href="anime_realms_summon.html" style="color:#bba7ff">Summon demo</a></div>`;return}
+ $("roster").innerHTML='<div class="grid">'+heroes.map(h=>{let chosen=team.some(t=>idOf(t)===idOf(h));return `<div class="card"><div class="portrait">${iconOf(h)}</div><div class="rarity">${rarityOf(h)}</div><strong>${nameOf(h)}</strong><div class="stats">ATK ${h.atk||h.ATK||0} · DEF ${h.def||h.DEF||0} · SPD ${h.spd||h.SPD||0}</div><button data-add="${encodeURIComponent(idOf(h))}" ${chosen||team.length>=3?'disabled':''}>${chosen?w.remove:w.add}</button></div>`}).join('')+'</div>';
+ document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{let h=heroes.find(x=>idOf(x)===decodeURIComponent(b.dataset.add));if(h&&!team.some(t=>idOf(t)===idOf(h))&&team.length<3)team.push(h);render()});
+}
+$("lang").onchange=e=>{lang=e.target.value;render()};
+$("save").onclick=()=>{localStorage.setItem("animeRealmsTeam",JSON.stringify(team));alert(words[lang].saved)};
+$("clear").onclick=()=>{team=[];render()};
+$("back").onclick=()=>location.href="anime_realms_collection.html";
+render();
+</script></body></html>

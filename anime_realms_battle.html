@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANIME REALMS — Battle Arena</title>
+<style>
+:root{--bg:#0b0b14;--panel:#151525;--line:#292943;--purple:#9b78ff;--text:#f4f1ff;--muted:#a5a1bb;--red:#ff657d;--blue:#66c8ff;--green:#72e0ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -15%,#29204c 0,#0b0b14 48%);color:var(--text);font-family:Inter,Arial,sans-serif;padding:20px}
+main{max-width:900px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.logo{font-weight:900;letter-spacing:2px}.logo span{color:var(--purple)}select,button{background:#211f35;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:14px}
+h1{font-size:clamp(27px,5vw,42px);margin:30px 0 7px}.sub{color:var(--muted);margin:0 0 24px}.arena{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fighter,.log,.controls{background:linear-gradient(145deg,#19182b,#11111d);border:1px solid var(--line);border-radius:20px;padding:18px}.fighter h2{font-size:18px;margin:0 0 15px}.avatar{height:120px;display:grid;place-items:center;font-size:68px;background:linear-gradient(135deg,#302451,#17172a);border-radius:15px;margin-bottom:14px}.enemy .avatar{background:linear-gradient(135deg,#4a263b,#211729)}.name{font-weight:800;font-size:20px}.meta{color:var(--muted);font-size:12px;margin:4px 0 14px}.barlabel{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:10px 0 6px}.bar{height:10px;border-radius:99px;background:#302e43;overflow:hidden}.fill{height:100%;width:100%;background:linear-gradient(90deg,#7e5bff,#bd8cff);transition:width .25s}.enemy .fill{background:linear-gradient(90deg,#ff5976,#ff9b72)}.stats{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:13px}.controls{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.controls button{cursor:pointer;font-weight:700}.primary{background:linear-gradient(120deg,#7655ed,#a27bff);border:0}.secondary{background:#242239}.controls button:disabled{opacity:.4;cursor:not-allowed}.log{margin-top:14px;min-height:115px}.log h3{margin:0 0 9px;font-size:15px}.log p{color:#c8c3dc;margin:6px 0;font-size:13px}.notice{color:var(--muted);font-size:12px;line-height:1.5;margin-top:16px}.result{font-weight:900;color:var(--green);font-size:19px;margin-top:8px}.result.lose{color:var(--red)}@media(max-width:620px){body{padding:14px}.arena{grid-template-columns:1fr}.fighter{padding:15px}.avatar{height:90px}}
+</style>  <link rel="stylesheet" href="assets/global.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script defer src="assets/telegram.js"></script>
+</head>
+<body>
+<nav class="ar-global-nav" aria-label="ANIME REALMS navigation">
+<a href="index.html">⌂ Home</a>
+<a href="anime_realms_summon.html">✦ Summon</a>
+<a href="anime_realms_collection.html">▦ Collection</a>
+<a href="anime_realms_team.html">⚔ Team</a>
+<a href="anime_realms_battle.html">◈ Battle</a>
+<a href="anime_realms_missions.html">✓ Missions</a>
+<a href="anime_realms_player_profile.html">◎ Profile</a>
+<a href="anime_realms_premium_hub.html">✧ Premium</a>
+</nav><main>
+<div class="top"><div class="logo">ANIME <span>REALMS</span></div><select id="lang" aria-label="Language"><option value="uz">O‘zbekcha</option><option value="en">English</option><option value="ru">Русский</option></select></div>
+<h1 id="heading">BATTLE ARENA</h1><p class="sub" id="subtitle">Jamoangni sinab ko‘r. Bu — bepul, mahalliy demo jang.</p>
+<section class="arena">
+ <article class="fighter"><h2 id="youTitle">SENING JAMOANG</h2><div class="avatar" id="heroIcon">🛡️</div><div class="name" id="heroName">Jamoa tanlanmagan</div><div class="meta" id="heroMeta">TEAM BUILDER sahifasida jamoa tuz</div>
+ <div class="barlabel"><span>HP</span><span id="heroHpText">100 / 100</span></div><div class="bar"><div class="fill" id="heroHp"></div></div><div class="stats"><span id="heroAtk">ATK: —</span><span id="heroDef">DEF: —</span><span id="heroSpd">SPD: —</span></div></article>
+ <article class="fighter enemy"><h2 id="enemyTitle">RAQIB</h2><div class="avatar">👹</div><div class="name" id="enemyName">Shadow Guardian</div><div class="meta" id="enemyMeta">Training opponent · Lv. 1</div>
+ <div class="barlabel"><span>HP</span><span id="enemyHpText">100 / 100</span></div><div class="bar"><div class="fill" id="enemyHp"></div></div><div class="stats"><span>ATK: 12</span><span>DEF: 5</span><span>SPD: 8</span></div></article>
+</section>
+<div class="controls"><button class="primary" id="attack">⚔️ <span id="attackLabel">Hujum</span></button><button class="secondary" id="special">✨ <span id="specialLabel">Maxsus zarba</span></button><button class="secondary" id="restart">↻ <span id="restartLabel">Qayta boshlash</span></button></div>
+<section class="log"><h3 id="logTitle">JANG TARIXI</h3><div id="messages"><p id="intro">Jangni boshlash uchun “Hujum” tugmasini bos.</p></div><div id="result"></div></section>
+<p class="notice" id="note">Eslatma: bu faqat brauzerda ishlaydigan jang prototipi. Haqiqiy PvP, server, akkauntlar va onlayn matchmaking hali ulanmagan. Bu demoda pul tikish yoki pullik tasodifiy mukofotlar yo‘q.</p>
+</main>
+<script>
+const words={
+uz:{sub:"Jamoangni sinab ko‘r. Bu — bepul, mahalliy demo jang.",you:"SENING JAMOANG",enemy:"RAQIB",enemyMeta:"Mashq raqibi · 1-daraja",attack:"Hujum",special:"Maxsus zarba",restart:"Qayta boshlash",log:"JANG TARIXI",intro:"Jangni boshlash uchun “Hujum” tugmasini bos.",noTeam:"Jamoa tanlanmagan",meta:"TEAM BUILDER sahifasida jamoa tuz",hit:"Sen raqibga",damage:"zarar yetkazding.",enemyHit:"Raqib senga",enemyDamage:"zarar yetkazdi.",specialMsg:"Maxsus zarba!",win:"G‘ALABA! Mashq jangida yutding.",lose:"MAG‘LUBIYAT. Yana urinib ko‘r!",draw:"DURANG!",note:"Eslatma: bu faqat brauzerda ishlaydigan jang prototipi. Haqiqiy PvP, server, akkauntlar va onlayn matchmaking hali ulanmagan. Bu demoda pul tikish yoki pullik tasodifiy mukofotlar yo‘q."},
+en:{sub:"Test your team. This is a free local battle demo.",you:"YOUR TEAM",enemy:"OPPONENT",enemyMeta:"Training opponent · Lv. 1",attack:"Attack",special:"Special attack",restart:"Restart",log:"BATTLE LOG",intro:"Press Attack to begin.",noTeam:"No team selected",meta:"Build a team in TEAM BUILDER",hit:"You dealt",damage:"damage.",enemyHit:"Opponent dealt",enemyDamage:"damage to you.",specialMsg:"Special attack!",win:"VICTORY! You won the training battle.",lose:"DEFEAT. Try again!",draw:"DRAW!",note:"Note: this is a browser-only battle prototype. Real PvP, servers, accounts and online matchmaking are not connected. No betting or paid random rewards."},
+ru:{sub:"Испытай свою команду. Это бесплатная локальная демо-битва.",you:"ТВОЯ КОМАНДА",enemy:"СОПЕРНИК",enemyMeta:"Тренировочный соперник · Ур. 1",attack:"Атака",special:"Особая атака",restart:"Заново",log:"ИСТОРИЯ БОЯ",intro:"Нажми «Атака», чтобы начать.",noTeam:"Команда не выбрана",meta:"Создай команду в TEAM BUILDER",hit:"Ты нанес(ла) противнику",damage:"урона.",enemyHit:"Противник нанес тебе",enemyDamage:"урона.",specialMsg:"Особая атака!",win:"ПОБЕДА! Ты выиграл(а) тренировочный бой.",lose:"ПОРАЖЕНИЕ. Попробуй ещё раз!",draw:"НИЧЬЯ!",note:"Примечание: это прототип боя, работающий только в браузере. Реальный PvP, серверы, аккаунты и онлайн-подбор соперников не подключены. Ставок и платных случайных наград нет."}
+};
+let lang="uz",playerMax=100,playerHp=100,enemyHp=100,atk=15,def=5,spd=8,turn=0,ended=false,team=[];
+const $=id=>document.getElementById(id);
+function loadTeam(){try{team=JSON.parse(localStorage.getItem("animeRealmsTeam")||"[]");}catch(e){team=[]}
+let saved=JSON.parse(localStorage.getItem("animeRealmsCollection")||"[]");let selected=team.map(x=>typeof x==="string"?saved.find(c=>c.name===x):x).filter(Boolean);
+if(!selected.length) selected=saved.slice(0,1);
+if(selected.length){let c=selected[0];$("heroName").textContent=c.name||c.title||"Your Hero";$("heroIcon").textContent=c.emoji||c.icon||"🧙";atk=Number(c.atk)||15;def=Number(c.def)||5;spd=Number(c.spd)||8;$("heroMeta").textContent=(c.rarity||"Hero")+" · Team power "+(atk+def+spd);$("heroAtk").textContent="ATK: "+atk;$("heroDef").textContent="DEF: "+def;$("heroSpd").textContent="SPD: "+spd;}
+else{$("heroName").textContent=words[lang].noTeam;$("heroMeta").textContent=words[lang].meta;$("heroAtk").textContent="ATK: —";$("heroDef").textContent="DEF: —";$("heroSpd").textContent="SPD: —";}
+playerMax=100+def*2;playerHp=playerMax;updateBars();}
+function updateBars(){$("heroHp").style.width=Math.max(0,playerHp/playerMax*100)+"%";$("enemyHp").style.width=Math.max(0,enemyHp)+"%";$("heroHpText").textContent=Math.max(0,playerHp)+" / "+playerMax;$("enemyHpText").textContent=Math.max(0,enemyHp)+" / 100";}
+function say(s){let p=document.createElement("p");p.textContent=s;$("messages").prepend(p);}
+function finish(){ended=true;$("attack").disabled=true;$("special").disabled=true;let w=words[lang];$("result").textContent=enemyHp<=0&&playerHp<=0?w.draw:enemyHp<=0?w.win:w.lose;$("result").className="result"+(enemyHp<=0?"":" lose");}
+function enemyTurn(){let damage=Math.max(4,12-Math.floor(def/3)+Math.floor(Math.random()*5));playerHp=Math.max(0,playerHp-damage);say(words[lang].enemyHit+" "+damage+" "+words[lang].enemyDamage);updateBars();if(playerHp<=0)finish();}
+function playerTurn(special=false){if(ended)return;turn++;let damage=Math.max(5,atk-5+Math.floor(Math.random()*7));if(special){damage=Math.round(damage*1.7);say(words[lang].specialMsg);}enemyHp=Math.max(0,enemyHp-damage);say(words[lang].hit+" "+damage+" "+words[lang].damage);updateBars();if(enemyHp<=0){finish();return;}enemyTurn();}
+function reset(){playerHp=playerMax;enemyHp=100;turn=0;ended=false;$("messages").innerHTML="";$("result").textContent="";$("attack").disabled=false;$("special").disabled=false;$("intro").textContent=words[lang].intro;$("messages").appendChild($("intro"));updateBars();}
+function translate(){let w=words[lang];$("subtitle").textContent=w.sub;$("youTitle").textContent=w.you;$("enemyTitle").textContent=w.enemy;$("enemyMeta").textContent=w.enemyMeta;$("attackLabel").textContent=w.attack;$("specialLabel").textContent=w.special;$("restartLabel").textContent=w.restart;$("logTitle").textContent=w.log;$("note").textContent=w.note;if($("messages").children.length===1&&turn===0)$("intro").textContent=w.intro;}
+$("attack").onclick=()=>playerTurn(false);$("special").onclick=()=>playerTurn(true);$("restart").onclick=()=>reset();$("lang").onchange=e=>{lang=e.target.value;translate();loadTeam();reset();};
+translate();loadTeam();reset();
+</script></body></html>
