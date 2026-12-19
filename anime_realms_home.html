@@ -68,12 +68,6 @@ h2{font-size:18px;margin:0;letter-spacing:.1px}
   <link rel="stylesheet" href="assets/global.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script defer src="assets/telegram.js"></script>
-
-<style id="ar-navigation-fallback">
-.ar-global-nav{position:sticky;top:0;z-index:9999;display:flex;gap:7px;overflow-x:auto;padding:10px 12px;background:rgba(12,13,24,.96);border-bottom:1px solid rgba(167,139,250,.25);backdrop-filter:blur(12px);scrollbar-width:thin}
-.ar-global-nav a{flex:0 0 auto;text-decoration:none;color:#d9d4ff;background:#211d35;border:1px solid #393052;border-radius:999px;padding:8px 11px;font:600 12px/1.2 system-ui,sans-serif;white-space:nowrap}
-.ar-global-nav a:hover,.ar-global-nav a:focus{background:#6d4be8;color:white;outline:none}
-</style>
 </head>
 <body>
 <nav class="ar-global-nav" aria-label="ANIME REALMS navigation">
@@ -167,8 +161,7 @@ const messages={
 };
 const toast=document.getElementById("toast");let timer;
 function notify(action){const lang=language.value;toast.textContent=messages[lang][action]||messages[lang].all;toast.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove("show"),2600);}
-const pageForAction={home:"index.html",summon:"anime_realms_summon.html",collection:"anime_realms_collection.html",battle:"anime_realms_battle.html",missions:"anime_realms_missions.html",profile:"anime_realms_player_profile.html",team:"anime_realms_team.html",ranking:"anime_realms_player_profile.html",all:"anime_realms_collection.html"};
-document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>{const action=btn.dataset.action;const target=pageForAction[action];if(target){window.location.href=target;}else{notify(action);}}));
+document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>{const action=btn.dataset.action;notify(action);if(["home","collection","battle","profile"].includes(action)){document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.action===action));}}));
 setLanguage("en");
 </script>
 </body>

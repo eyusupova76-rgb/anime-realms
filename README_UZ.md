@@ -21,8 +21,3 @@ Premium, do‘kon va Battle Pass sahifalari hozircha namoyish/demodir; haqiqiy t
 4. Bot tokeni yoki maxfiy kalitlarni HTML/JS ichiga joylamang.
 
 Mavjud anime qahramonlari va rasmlaridan ommaviy yoki tijoriy foydalanish uchun huquq egasining ruxsati kerak bo‘lishi mumkin. Nashr qilishdan oldin original qahramonlar yoki litsenziyalangan materiallardan foydalanishni ko‘rib chiqing.
-
-
-## Navigatsiya yangilanishi
-
-Bosh sahifadagi tugmalar endi tegishli HTML sahifalariga o‘tadi. Umumiy navigatsiya dizayni har bir sahifaga zaxira usulda joylashtirildi. GitHub repository ildizidagi eski `index.html` va qolgan HTML fayllarni ushbu ZIP ichidagi yangilangan fayllar bilan almashtiring; `assets` papkasini ham yuklang.
